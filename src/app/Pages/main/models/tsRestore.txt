@@ -1,0 +1,322 @@
+//test
+  //Emoji installation npm install @ctrl/ngx-emoji-mart
+  selectedChat: ChatResponse = {};
+  chats: Array<ChatResponse> = [];
+  chatMessages: Array<MessageResponse> = [];
+  socketClient: any = null;
+  messageContent: string = '';
+  showEmojis = false;
+  @ViewChild('scrollableDiv') scrollableDiv!: ElementRef<HTMLDivElement>;
+  private notificationSubscription: any;
+
+  ChatElement: ChatResponse[] = [
+    {
+      id: "1",
+      lastMessage: "Salut !",
+      lastMessageTime: "2024-04-01T12:00:00Z",
+      name: "Alice",
+      receiverId: "user_2",
+      recipientOnline: true,
+      senderId: "user_1",
+      unreadCount: 2
+    },
+    {
+      id: "2",
+      lastMessage: "Comment ça va ?",
+      lastMessageTime: "2024-04-01T12:05:00Z",
+      name: "Bob",
+      receiverId: "user_1",
+      recipientOnline: false,
+      senderId: "user_2",
+      unreadCount: 0
+    },
+    {
+      id: "3",
+      lastMessage: "On se voit demain ?",
+      lastMessageTime: "2024-04-01T12:10:00Z",
+      name: "Charlie",
+      receiverId: "user_1",
+      recipientOnline: true,
+      senderId: "user_3",
+      unreadCount: 1
+    },
+    {
+      id: "4",
+      lastMessage: "Ok, à plus tard !",
+      lastMessageTime: "2024-04-01T12:15:00Z",
+      name: "David",
+      receiverId: "user_1",
+      recipientOnline: false,
+      senderId: "user_4",
+      unreadCount: 3
+    },
+    {
+      id: "5",
+      lastMessage: "Merci pour ton aide",
+      lastMessageTime: "2024-04-01T12:20:00Z",
+      name: "Emma",
+      receiverId: "user_1",
+      recipientOnline: true,
+      senderId: "user_5",
+      unreadCount: 0
+    }
+  ];
+  messageresponse: MessageResponse[]=
+  [
+    {
+      content: 'null',
+      createdAt: '2025-04-01 12:26:15',
+      id: 6827,
+      media: ['media_4.jpg', 'media_4.mp4'],
+      receiverId: '5',
+      senderId: '2',
+      state: 'SEEN',
+      type: 'TEXT'
+    },
+    {
+      content: 'null',
+      createdAt: '2025-04-01 12:26:15',
+      id: 7990,
+      media: [],
+      receiverId: '5',
+      senderId: '3',
+      state: 'SEEN',
+      type: 'TEXT'
+    },
+    {
+      content: 'Message content #21',
+      createdAt: '2025-04-01 12:26:15',
+      id: 4585,
+      media: ['media_5.jpg', 'media_3.mp4'],
+      receiverId: '10',
+      senderId: '7',
+      state: 'SENT',
+      type: 'TEXT'
+    },
+    {
+      content: 'null',
+      createdAt: '2025-04-01 12:26:15',
+      id: 4407,
+      media: [],
+      receiverId: '8',
+      senderId: '10',
+      state: 'SEEN',
+      type: 'TEXT'
+    },
+    {
+      content: 'Message content #35',
+      createdAt: '2025-04-01 12:26:15',
+      id: 6122,
+      media: [],
+      receiverId: '1',
+      senderId: '7',
+      state: 'SENT',
+      type: 'TEXT'
+    },
+    {
+      content: 'Message content #82',
+      createdAt: '2025-04-01 12:26:15',
+      id: 4875,
+      media: [],
+      receiverId: '2',
+      senderId: '7',
+      state: 'SENT',
+      type: 'TEXT'
+    },
+    {
+      content: 'Message content #81',
+      createdAt: '2025-04-01 12:26:15',
+      id: 1415,
+      media: [],
+      receiverId: '5',
+      senderId: '6',
+      state: 'SENT',
+      type: 'TEXT'
+    },
+    {
+      content: 'null',
+      createdAt: '2025-04-01 12:26:15',
+      id: 3606,
+      media: [],
+      receiverId: '5',
+      senderId: '3',
+      state: 'SEEN',
+      type: 'TEXT'
+    },
+    {
+      content: 'null',
+      createdAt: '2025-04-01 12:26:15',
+      id: 4568,
+      media: [],
+      receiverId: '3',
+      senderId: '7',
+      state: 'SEEN',
+      type: 'TEXT'
+    },
+    {
+      content: 'null',
+      createdAt: '2025-04-01 12:26:15',
+      id: 2755,
+      media: [],
+      receiverId: '1',
+      senderId: '1',
+      state: 'SEEN',
+      type: 'TEXT'
+    }
+  ];
+  
+  constructor(
+    private chatService: ChatService,
+    private messageService: MessageService,
+    private keycloakService: KeycloakService,
+  ) {
+  }
+
+  ngAfterViewChecked(): void {
+  }
+
+  ngOnDestroy(): void {
+
+  }
+
+  ngOnInit(): void {
+    this.chats=this.ChatElement;
+    
+  }
+  private getAllChatMessages(chatId: string) {
+    this.chatMessages=this.messageresponse;
+    // this.messageService.getAllMessages({
+    //   'chat-id': chatId
+    // }).subscribe({
+    //   next: (messages) => {
+    //     this.chatMessages = messages;
+    //   }
+    // });
+  }
+  chatSelected(chatResponse: ChatResponse) {
+    this.selectedChat = chatResponse;
+    this.getAllChatMessages(chatResponse.id as string);
+   // this.setMessagesToSeen();
+    this.selectedChat.unreadCount = 0;
+  }
+  isSelfMessage(message: MessageResponse): boolean {
+    //return message.senderId === this.keycloakService.userId;
+    return true;
+  }
+  private extractFileFromTarget(target: EventTarget | null): File | null {
+    const htmlInputTarget = target as HTMLInputElement;
+    if (target === null || htmlInputTarget.files === null) {
+      return null;
+    }
+    return htmlInputTarget.files[0];
+  }
+  uploadMedia(target: EventTarget | null) {
+    const file = this.extractFileFromTarget(target);
+    if (file !== null) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (reader.result) {
+
+          const mediaLines = reader.result.toString().split(',')[1];
+
+          this.messageService.uploadMedia({
+            'chat-id': this.selectedChat.id as string,
+            body: {
+              file: file
+            }
+          }).subscribe({
+            next: () => {
+              const message: MessageResponse = {
+                senderId: this.getSenderId(),
+                receiverId: this.getReceiverId(),
+                content: 'Attachment',
+                type: 'IMAGE',
+                state: 'SENT',
+                media: [mediaLines],
+                createdAt: new Date().toString()
+              };
+              this.chatMessages.push(message);
+            }
+          });
+        }
+      }
+      reader.readAsDataURL(file);
+    }
+  }
+
+  onClick() {
+    this.setMessagesToSeen();
+  }
+  sendMessage() {
+    if (this.messageContent) {
+      const messageRequest: MessageRequest = {
+        
+        chatId: this.selectedChat.id,
+        senderId: this.getSenderId(),
+        receiverId: this.getReceiverId(),
+        content: this.messageContent,
+        type: 'TEXT',
+      };
+      this.messageService.saveMessage({
+        body: messageRequest
+      }).subscribe({
+        next: () => {
+          const message: MessageResponse = {
+            senderId: this.getSenderId(),
+            receiverId: this.getReceiverId(),
+            content: this.messageContent,
+            type: 'TEXT',
+            state: 'SENT',
+            createdAt: new Date().toString()
+          };
+          this.selectedChat.lastMessage = this.messageContent;
+          this.chatMessages.push(message);
+          this.messageContent = '';
+          this.showEmojis = false;
+        }
+      });
+    }
+  }
+  keyDown(event: KeyboardEvent) {
+    if (event.key === 'Enter') {
+      this.sendMessage();
+    }
+  }
+  logout() {
+   // this.keycloakService.logout();
+  }
+  private setMessagesToSeen() {
+    this.messageService.setMessageToSeen({
+      'chat-id': this.selectedChat.id as string
+    }).subscribe({
+      next: () => {
+      }
+    });
+  }
+  onSelectEmojis(emojiSelected: any) {
+    const emoji: EmojiData = emojiSelected.emoji;
+    this.messageContent += emoji.native;
+  }
+  userProfile() {
+  // this.keycloakService.accountManagement();
+  }
+  private getSenderId(): string {
+    if (this.selectedChat.senderId === this.keycloakService.userId) {
+      return this.selectedChat.senderId as string;
+    }
+    return this.selectedChat.receiverId as string;
+  }
+  private scrollToBottom() {
+    if (this.scrollableDiv) {
+      const div = this.scrollableDiv.nativeElement;
+      div.scrollTop = div.scrollHeight;
+    }
+  }
+
+
+  private getReceiverId(): string {
+    if (this.selectedChat.senderId === this.keycloakService.userId) {
+      return this.selectedChat.receiverId as string;
+    }
+    return this.selectedChat.senderId as string;
+  }

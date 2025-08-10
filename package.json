@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "api-gen": "ng-openapi-gen --input http://localhost:8080/v3/api-docs --output ./src/app/services"
   },
   "private": true,
   "dependencies": {
@@ -18,7 +19,16 @@
     "@angular/platform-browser": "^19.1.0",
     "@angular/platform-browser-dynamic": "^19.1.0",
     "@angular/router": "^19.1.0",
+    "@ctrl/ngx-emoji-mart": "^9.2.0",
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "@stomp/stompjs": "^6.1.2",
+    "bootstrap": "^5.3.3",
+    "keycloak-js": "^26.1.2",
+    "ng-openapi-gen": "^0.52.0",
+    "quill": "^2.0.3",
     "rxjs": "~7.8.0",
+    "sockjs-client": "^1.6.1",
+    "stompjs": "^2.3.3",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
   },
@@ -27,6 +37,8 @@
     "@angular/cli": "^19.1.1",
     "@angular/compiler-cli": "^19.1.0",
     "@types/jasmine": "~5.1.0",
+    "@types/sockjs-client": "^1.5.4",
+    "@types/stompjs": "^2.3.9",
     "jasmine-core": "~5.5.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",

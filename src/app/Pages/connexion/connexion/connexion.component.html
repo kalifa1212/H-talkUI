@@ -1,0 +1,38 @@
+<div class="login-container">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <h2>Connexion</h2>
+  
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur</label>
+        <input id="username" formControlName="username" type="text" class="form-control" />
+        <div class="error" *ngIf="isInvalid('username')">
+          Champ requis
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input id="password" formControlName="password" type="password" class="form-control" />
+        @if (isInvalid('password')) {
+        <div class="error">
+          Champ requis
+        </div>
+    }
+      </div>
+  
+      <button class="submit-btn" type="submit" [disabled]="loading || loginForm.invalid">
+        {{ loading ? 'Connexion...' : 'Se connecter' }}
+      </button>
+  
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+      <div class="register-link">
+        Pas encore de compte ?
+        <a  (click)="goToRegister()">Créer un compte</a>
+      </div>
+    </form>
+  </div>
+  
